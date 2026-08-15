@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 Audio & Display Flasher</title>
+  <!-- Load ESP Web Tools -->
+  <script
+    type="module"
+    src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
+  </script>
+  <!-- Load FontAwesome for Instagram and WhatsApp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; text-align: center; }
+    .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h1 { color: #007bff; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; text-align: left; }
+    th, td { padding: 10px; border: 1px solid #ddd; }
+    th { background-color: #007bff; color: white; }
+    .img-grid { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin: 20px 0; }
+    .img-grid img { max-width: 100%; width: 350px; border-radius: 6px; border: 1px solid #ccc; }
+    esp-web-install-button { margin-top: 20px; display: inline-block; }
+    .footer { margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; font-size: 15px; color: #555; }
+    .social-links { margin-top: 10px; display: flex; justify-content: center; gap: 20px; align-items: center; }
+    .social-links a { text-decoration: none; font-size: 18px; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 4px; color: white; }
+    .whatsapp-btn { background-color: #25d366; }
+    .instagram-btn { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #df3454 45%, #d62976 60%, #9055a5 90%); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>ESP32 Audio & Display Firmware Installer</h1>
+    <p>Connect your ESP32 board to your computer via a data USB cable, review the hardware layout and wiring below, and click install.</p>
+
+    <!-- Board Images Section -->
+    <h2>Board Overview & Schematics</h2>
+    <div class="img-grid">
+      <div>
+        <img src="images/board-layout.jpeg" alt="ESP32 Expansion Board Layout">
+        <p><small>Expansion Board Pinout & Architecture</small></p>
+      </div>
+      <div>
+        <img src="images/connections.jpeg" alt="Module Connection Map">
+        <p><small>Module Connection Mapping</small></p>
+      </div>
+    </div>
+
+    <!-- Wiring Connections Table -->
+    <h2>Hardware Wiring Guide</h2>
+    <table>
+      <tr>
+        <th>Module / Component</th>
+        <th>Component Pin</th>
+        <th>ESP32 / Board GPIO</th>
+      </tr>
+      <tr>
+        <td rowspan="4"><b>INMP441 Microphone</b></td>
+        <td>VDD / L/R</td>
+        <td>3.3V / GND</td>
+      </tr>
+      <tr>
+        <td>GND</td>
+        <td>GND</td>
+      </tr>
+      <tr>
+        <td>SD</td>
+        <td>GPIO32</td>
+      </tr>
+      <tr>
+        <td>WS / SCK</td>
+        <td>GPIO25 / GPIO26</td>
+      </tr>
+      <tr>
+        <td rowspan="4"><b>MAX98357A Amp</b></td>
+        <td>VIN / GAIN</td>
+        <td>5V / GND</td>
+      </tr>
+      <tr>
+        <td>GND</td>
+        <td>GND</td>
+      </tr>
+      <tr>
+        <td>LRC / DIN</td>
+        <td>GPIO27 / GPIO33</td>
+      </tr>
+      <tr>
+        <td>BCLK</td>
+        <td>GPIO14</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><b>OLED Display</b></td>
+        <td>VCC / GND</td>
+        <td>3.3V / GND</td>
+      </tr>
+      <tr>
+        <td>SCK / SDA</td>
+        <td>GPIO22 / GPIO21</td>
+      </tr>
+    </table>
+
+    <!-- Flasher Button with Erase Option -->
+    <h2>Flash Firmware</h2>
+    <esp-web-install-button manifest="manifest.json" has-erase-button>
+      <button slot="activate" style="background-color: #28a745; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+        Install Firmware Now
+      </button>
+    </esp-web-install-button>
+
+    <!-- Footer with Watermark and Contact Links -->
+    <div class="footer">
+      <p>Project created by <b>embeddedbyher</b></p>
+      <p><b>DM me for this project:</b></p>
+      <div class="social-links">
+        <a href="https://wa.me/919886704598?text=Hi,%20I%20want%20to%20know%20more%20about%20this%20ESP32%20project!" target="_blank" class="whatsapp-btn">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="https://www.instagram.com/embeddedby_her?igsh=M2l5bDFmcGVrbWw3" target="_blank" class="instagram-btn">
+          <i class="fab fa-instagram"></i> Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
